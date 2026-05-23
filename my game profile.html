@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Game Profile</title>
+        <style>
+            body {
+        
+                font-family: Arial, sans-serif;
+        
+                background: aliceblue;
+        
+                text-align: center;
+        
+                padding: 30px;
+        
+            }
+        
+            h1 {
+                color: navy;
+            }
+        
+            button {
+        
+                background: navy;
+        
+                color: white;
+        
+                padding: 10px 25px;
+        
+                border: none;
+        
+                border-radius: 20px;
+        
+                cursor: pointer;
+        
+            }
+        
+            div {
+        
+                border: 1px solid navy;
+        
+                width: 280px;
+        
+                margin: 6px auto;
+        
+                padding: 8px 12px;
+        
+                text-align: left;
+        
+                border-radius: 6px;
+        
+            }
+        </style>
+    </head>
+    <body>
+        <h1>My Game Profile</h1>
+        <button onclick="ShowProfile()">Show Profile.</button>
+        <div>Name:<span id="Name"></span></div>
+        <div>Score:<span id="Score"></span></div>
+        <div>Top Score:<span id="Record"></span></div>
+        <div>Rank:<span id="Rank"></span></div>
+        <div>Greetings:<span id="Greeting"></span></div>
+        <div>Stars:<span id="Stars"></span></div>
+        <div>Bonus Level:<span id="Bonus"></span></div>
+        <div>Team Name:<span id="Team"></span></div>
+        <script>
+            function ShowProfile(){
+                let Name = "Zainab";
+                let MyScore = 99;
+                let HighScore = 100;
+                let Bonus = null;
+                let team;
+                let isTopScore = MyScore == HighScore;
+                let Rank;
+                if(MyScore >= 80){
+                    Rank = "Gold";
+                }
+                else if(MyScore >= 50){
+                    Rank = "Silver";
+                }
+                else{
+                    Rank = "Bronze";
+                }
+                let Hour = new Date().getHours();
+                let Greeting;
+                if(Hour < 12){
+                    Greeting = "Good Morning!";
+                }
+                else if(Hour < 17){
+                    Greeting = "Good Afternoon!";
+                }
+                else{
+                    Greeting = "Good Evening!";
+                }
+                let Stars = "";
+                let Count = 0;
+                while(Count < 5){
+                    Stars = Stars + "*";
+                    Count = Count + 1;
+                }
+                document.getElementById("Name").innerHTML = Name;
+                document.getElementById("Score").innerHTML = MyScore+"/"+HighScore;
+                document.getElementById("Record").innerHTML = isTopScore;
+                document.getElementById("Rank").innerHTML = Rank;
+                document.getElementById("Greeting").innerHTML = Greeting;
+                document.getElementById("Stars").innerHTML = Stars;
+                document.getElementById("Bonus").innerHTML = Bonus;
+                document.getElementById("Team").innerHTML = team;
+            }
+        </script>
+    </body>
+</html>
